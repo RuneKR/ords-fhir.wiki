@@ -1,0 +1,1 @@
+Pleas provide information on how to do configuration
