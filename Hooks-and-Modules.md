@@ -30,7 +30,7 @@ hook.removeHook(command: string, name: string): void
 Core commands are automatically fired in the code where it is needed. To manually fire all hooks for a command, use the function doHook and specify the command name and the arguments to pass to the hooks. Arguments can be anything but only one parameter is provided to hook functions. To provide multiple values an array or object containing those values can be passed along as an argument. Hooks are expected to be synchronous. If asynchronous code is used in a hook subsequent hooks might finish before that hook and provide unsatisfactory results. To execute all hooks in a command see the following:
 
 ```javascript
-hook.doHook(command: string, args: any): void
+hook.doHooks(command: string, args: any): void
 ```
 
 # Modules
