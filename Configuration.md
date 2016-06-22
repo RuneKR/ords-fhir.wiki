@@ -1,1 +1,1 @@
-Pleas provide information on how to do configuration
+Pleas provide information on how to do configuration. This include env variables
