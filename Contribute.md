@@ -1,1 +1,0 @@
-When ORDS is in version 1.0 we will begin to accept contributions. A strategy for how to contribute will then be developed.
