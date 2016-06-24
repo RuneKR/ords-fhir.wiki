@@ -3,7 +3,7 @@ When using ORDS one can access an instance of the _DependencyInjector_ class cal
 An example is given here with the two notations forms _createWith_ and _inject_
 
 ```javascript
-import {DIComponent}           from 'ords-fhir';
+import {DIComponent}  from 'ords-fhir';
 import {Anotherclass} from './somepath';
 
 @DIComponent.createWith(Anotherclass)
