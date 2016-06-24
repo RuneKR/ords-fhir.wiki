@@ -5,8 +5,13 @@ Many routes specified by [HL7 FHIR](https://www.hl7.org/fhir/http.html) are alre
 rc.get('path', options, handlerfunction);
 ```
 This will allow get request to a given /someresource/path and the handlerfunction will run. The options element contain information about what middleware might needed to be run. Full list of options are:
-* protected
-* isResource
-* middlware
 
-Protected is a boolean that indicate if a user should be logged in to see the route. isResource indicate if the route added is for implemented resources in ORDS. Middleware contain two sub fields user and body. These two booleans indicate if body should be read of the HTTP request and if user information should be read too.
+| Property   | Type    | Value                                                   |
+|------------|---------|---------------------------------------------------------|
+| protected  | Boolean | User should be authenticated to use the route           |
+| isResource | Boolean | Route is for all resources                              |
+| middleware | Object  | Contains key parsers                                    |
+| - parsers  | Object  | Contains key user and body                              |
+| -- body    | Boolean | Parse HTTP body of the request                          |
+| -- user    | Boolean | Parse information about the user performing the request |
+
