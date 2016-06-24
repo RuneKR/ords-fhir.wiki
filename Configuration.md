@@ -1,18 +1,25 @@
-In order to adapt ORDS to fit the needs og a use case the following environment variables has been created:
+In order to adapt ORDS to fit the needs of a given use case the following environment variables has been created:
+
 * LIMIT_UPLOAD_MB
 * WHITELIST
-* DOMAIN
 
-This environment variables can be set anywhere by the following syntax. The value set indicates amount of MB that can be uploade in a request to ORDS.
+These environment variables can be set anywhere by the following syntax. The following code indicate value being set that limits the amount of MB that can be uploaded in a request to ORDS.
 
 ```javascript
-process.env.LIMIT_UPLOAD_MB = 0.1
+process.env.LIMIT_UPLOAD_MB = 0.1;
 ```
 
-WHITELIST indicate domains and ip's that are allowed to communicate with the server when speaking in the context of [CORS](https://developer.mozilla.org/en-US/docs/Web/HTTP/Access_control_CORS). Domain tells ORDS what domain that is used by client to access the implementation.
+WHITELIST indicate domains and ip's that are allowed to communicate with the server when speaking in the context of [CORS](https://developer.mozilla.org/en-US/docs/Web/HTTP/Access_control_CORS). The following syntax shows how to set the variable.
 
-When a new ORDS Application is started a configuration object can be passed. That object contains the keys:
-* port
-* prefix
+```javascript
+process.env.WHITELIST= "example.com,123.322.122.111";
+```
 
-Most of these should be self explaining meaning the port describe what port to launch ORDS on, prefix indicate a path that will be added to all the [routes](http://expressjs.com/en/guide/routing.html) of the system. The whitelist is an array of domains that are allowed to acces content in the implementation.
+When using ORDS a new Instance can be started and configured by doing the following:
+
+```javascript
+import {Application}      from “ords-fhir”;
+new Application({ port: 8000, prefix: '/api' });
+```
+
+Most of these configurations should be self-explaining meaning the port describe what port to launch ORDS on and prefix indicate a path that will be added to all the paths of the [routes](http://expressjs.com/en/guide/routing.html) of the system.
