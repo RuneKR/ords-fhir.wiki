@@ -16,7 +16,7 @@ class Test {
 
 class AnotherTest {
     // when AnotherTest is instantiated the property ac contains a singleton of Anotherclass
-    @DI.inject(Anotherclass)
+    @DIComponent.inject(Anotherclass)
     private ac: Anotherclass
 }
 ```
