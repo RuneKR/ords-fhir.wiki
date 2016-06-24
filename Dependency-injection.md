@@ -1,12 +1,12 @@
-When using ORDS as an npm module one can access an instance of the _DependencyInjector_ class called DI. The purpose of this is to provide [singletons](https://en.wikipedia.org/wiki/Singleton_pattern) to any class that might need a singleton. DI is to be used as a decorator that means  _experimentalDecorators: true_ should be set in your projects _tsconfig.json_.
+When using ORDS one can access an instance of the _DependencyInjector_ class called DIComponent. The purpose of this is to provide [singletons](https://en.wikipedia.org/wiki/Singleton_pattern) to any class that might need a singleton. DI is to be used as a decorator that means  _experimentalDecorators: true_ should be set in your projects _tsconfig.json_.
 
 An example is given here with the two notations forms _createWith_ and _inject_
 
 ```javascript
-import {DI}           from 'ords-core';
+import {DIComponent}           from 'ords-fhir';
 import {Anotherclass} from './somepath';
 
-@DI.createWith(Anotherclass)
+@DIComponent.createWith(Anotherclass)
 class Test {
     constructor(ac: Anotherclass) {
     
