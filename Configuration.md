@@ -22,4 +22,4 @@ import {Application}      from “ords-fhir”;
 new Application({ port: 8000, prefix: '/api' });
 ```
 
-Most of these configurations should be self-explaining meaning the port describe what port to launch ORDS on and prefix show a path that will be added to all the paths of the [routes](https://github.com/MedSolve/ords-fhir/wiki/RoutingComponent) of the system.
+Most of these configurations should be self-explaining meaning the port describe what port to launch ORDS on and prefix show a path that will be added to all the paths of the [routes](https://github.com/MedSolve/ords-fhir/wiki/Routing) of the system.
