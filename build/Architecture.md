@@ -1,0 +1,28 @@
+#Architecture
+ORDS consists of a core that contains internal components. To this core external modules can be developed. Both the core and modules is maintained by the ORDS staff and the community while the community is encouraged to create modules and the staff of ORDS will focus on maintaining the core. ORDS has no clear limits to how many modules, and thereby functionalities that can be supported, which makes it ideal for anything from small confined, to large-scale complex telemedicine solutions. 
+
+The architecture is loosely coupled with the modules as they depended on the core instead of the other way around. This principle (called dependency inversion) make sure that ORDS will continue to be extendable and adaptable to the specific telemedicine use case. The modules a developer create and the core itself is published on [npm](https://www.npmjs.com/browse/depended/ords-fhir) since the platform is quite popular and have many important functionalities (version control, dependency control etc.). The following illustration shows ORDS and the surrounding environment.
+
+![Abstract concept drawing](img/architecture/concept.png)
+
+In this illustration two modules are given: authorisation and authentication (auth), and database connection (dbcon). These functionalities the modules give, would normally be included in a core system. This is done in modules since it allows for use of any database technology that a developer might wish for and any authentication and or authorisation technology. ORDS has two components [DatabaseComponent](https://github.com/MedSolve/ords-fhir/wiki/Database) and [AuthComponent](https://github.com/MedSolve/ords-fhir/wiki/Auth) that help support these type of modules. 
+
+# In a setup
+ ORDS is illustrated in a setup in the following figure. Since the HTTP protocol on a REST API, as specified by HL7 FHIR, is used, ORDS is client-independent, where any client supporting HTTP can be used. 
+
+![Abstract architecture](img/architecture/tier.png)
+
+In the the illustration two components are used [RoutingComponent](https://github.com/MedSolve/ords-fhir/wiki/Routing) and [DatabaseComponent](https://github.com/MedSolve/ords-fhir/wiki/Database). Illustration shows a _Request_ is send by a client and a _Response_ is send back and ORDS communicate with a database via the _DatabaseComponent_. The parts of the illustration are colour coded to illustrate to what component they belong.
+
+# Internal components and middleware
+ORDS consist of some software components. Each of the components consists of a component named after the respective directory they are located in and their purpose. All components have their own wiki page and on that page. An illustration about the content of a component is made here:
+
+![Component illustration](img/architecture/component.png)
+
+_SomeComponent_ is the component itself and _SomeModels_ are models used internally in the component. These models are not to be understood as database models but rather the model of for example the content of a request to ORDS. The last part is _SomeMiddleware_ is used as described by the [express](http://expressjs.com/en/guide/using-middleware.html) framework. Middleware is basically just functions that run between the input of an operation and output, making it possible to change the outcome of an operation completely. _SomeMiddleware_ can be used to add middleware functions to specific operations in a component. Each of the components wiki pages describe what input is given to the middleware functions and what operations that support middleware.  
+
+# Scaling and non-components
+The main class _Application_ is exposed. This main class is what is to be used to create to start ORDS. ORDS can be [configured](https://github.com/MedSolve/ords-fhir/wiki/Configuration) for minor adaptations of ORDS. ORDS as complete support for horizontal and vertical scaling since it uses the [cluster](https://nodejs.org/api/cluster.html) library from [Node.js](https://nodejs.org/en/) in the Application class. This means that once an instance of the Application class is made, a process will be created on each cpu of the server that ORDS is implemented on and thereby scale with hardware.
+
+# Reading next
+Reading about [dependency injection](https://github.com/MedSolve/ords-fhir/wiki/Dependency-injection) will help you understand how modules can be created and class instances are managed in ORDS.
