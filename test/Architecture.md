@@ -3,7 +3,7 @@ ORDS consists of a core and modules where the core has some components later des
 ![Abstract architecture](http://ords.io/docs/img/concept-arch.png)
 
 # Modules
-The architecture is loosely coupled where modules are depended on the core and use dependency inversion and [dependency injection](https://github.com/MedSolve/ords-fhir/wiki/Dependency-injection) principles to change and extend capabilities of the ORDS core. These principles make sure that ORDS will continue to be extendable and adaptable to the specific telemedicine use case. The modules a developer create and the core itself is published on [npm](https://www.npmjs.com/browse/depended/ords-fhir) since the platform is quite popular and have many important functionalities (version control, dependency control etc.). In the following figure and abstract illustration of ORDS is made.
+The architecture is loosely coupled where modules are depended on the core and use dependency inversion and [dependency injection](/Dependency-injection) principles to change and extend capabilities of the ORDS core. These principles make sure that ORDS will continue to be extendable and adaptable to the specific telemedicine use case. The modules a developer create and the core itself is published on [npm](https://www.npmjs.com/browse/depended/ords-fhir) since the platform is quite popular and have many important functionalities (version control, dependency control etc.). In the following figure and abstract illustration of ORDS is made.
 
 ![Abstract concept drawing](http://ords.io/docs/img/concept.png)
 
