@@ -24,6 +24,3 @@ class AnotherTest {
     private ac: Anotherclass
 }
 ```
-
-# Reading next
-If you were reading something prior to this page and needed to understand dependency injection to understand that part, go back and read that again. Otherwise you should continue to what is interesting for you to read up about. Probably the [RoutingComponent](https://github.com/MedSolve/ords-fhir/wiki/Routing).  

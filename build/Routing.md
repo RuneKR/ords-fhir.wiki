@@ -1,5 +1,5 @@
 # Routing
-Routing act as an component and that include the component itself, models and middleware. Since the project follow [HL7 FHIR](https://www.hl7.org/fhir/) it might be a good idea to read about that standard too to understand the REST API and the content of some of the models exposed here. Hopefully you do not need to read their documentation to do an implementation of ORDS. The same goes for the [express](http://expressjs.com) framework that ORDS uses to capture and responds to requests send by a client.
+Routing act as a component and that include the component itself, models and middleware. Since the project follow [HL7 FHIR](https://www.hl7.org/fhir/) it might be a good idea to read about that standard too to understand the REST API and the content of some of the models exposed here. Hopefully you do not need to read their documentation to do an implementation of ORDS. The same goes for the [express](http://expressjs.com) framework that ORDS uses to capture and responds to requests send by a client.
 
 #Component
 Many routes specified by [HL7 FHIR](https://www.hl7.org/fhir/http.html) are already added. Routes and how they are used are defined by [express](http://expressjs.com/en/guide/routing.html). If a developer wish to add routes him/her self then it is possible to use this component. In this class routes can be added to specific HTTP methods such as get, post or put. Adding routes follow the same syntax for all methods:
@@ -9,7 +9,7 @@ Many routes specified by [HL7 FHIR](https://www.hl7.org/fhir/http.html) are alre
 rc.get('path', options, RequestHandler);
 ```
 
-The code example will allow get request to a given _/someresource/path_ and the _RequestHandler_ will run. The options element contain information about what middleware might needed to be run. Full list of options are:
+The code example will allow get request to a given _/someresource/path_ and the _RequestHandler_ will run. The options element contain information about what middleware might needed to be run. Full list of options is:
 
 | Property   | Type    | Value                                                   |
 |------------|---------|---------------------------------------------------------|
